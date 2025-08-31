@@ -1,263 +1,404 @@
-# Mental Health AI - Conversation Flow & Multi-Agent System
+# MindBridge - Voice-Enabled AI Mental Health Support
 
-## 💬 **1. CONVERSATION STYLE: Interactive Chat (Not Single Story)**
+> A sophisticated voice-to-voice mental health platform powered by multi-agent AI therapy system
 
-### **✅ It Works Like a Real Chat:**
+![License](https://img.shields.io/badge/license-MIT-green.svg)
+![Node.js](https://img.shields.io/badge/node.js-16+-brightgreen.svg)
+![Status](https://img.shields.io/badge/status-production--ready-success.svg)
+
+## Overview
+
+MindBridge transforms mental health support through voice-first AI interaction. Users speak naturally about their mental health concerns and receive comprehensive therapeutic guidance through a sophisticated multi-agent AI system that processes responses in approximately 36 seconds.
+
+### Key Features
+- **Voice-to-Voice Interface** - Natural speech input and AI-generated audio responses
+- **Multi-Agent Processing** - 6 specialized AI therapists working in parallel
+- **Crisis Detection** - Automatic safety protocol activation and emergency resource display
+- **Session Memory** - Continuous therapeutic relationship across conversations
+- **Professional Integration** - Emergency hotlines and crisis intervention resources
+- **Real-Time Processing** - Complete analysis in under 40 seconds
+
+## System Architecture
+
+### Voice Processing Pipeline
 ```
-USER: "Hi, I'm feeling stressed"
-AI: "I'm here to listen. What's been causing you stress?"
-
-USER: "Work has been overwhelming"  
-AI: "That sounds really difficult. Can you tell me more about what's overwhelming at work?"
-
-USER: "My boss gives me impossible deadlines"
-AI: "Having unrealistic expectations from your boss can be incredibly frustrating..."
-
-USER: "And now I'm having panic attacks"
-AI: "I'm concerned about these panic attacks. When did they start happening?"
-```
-
-### **🔄 Real-Time Interactive Features:**
-- **Back-and-forth conversation** like texting with a friend
-- **Each message gets immediate response** (2-3 seconds)
-- **Context builds** throughout the conversation
-- **User can ask follow-up questions** anytime
-- **AI remembers everything** from the session
-
----
-
-## 🤖 **2. MULTI-AGENT SYSTEM: ALL AGENTS ACTIVE ON EVERY MESSAGE**
-
-### **How It Really Works:**
-
-```python
-# EVERY single message goes through ALL 6 agents simultaneously:
-
-def process_user_message(message):
-    # ALL AGENTS ANALYZE THE SAME MESSAGE AT ONCE
-    
-    # 1. CRISIS AGENT (Always runs first - Safety priority)
-    crisis_result = crisis_agent.analyze(message)
-    
-    # 2. MOOD TRACKER (Emotional analysis)
-    mood_result = mood_agent.analyze(message)
-    
-    # 3. THERAPIST AGENT (Main therapeutic response)
-    therapy_result = therapist_agent.respond(message)
-    
-    # 4. EMPATHY SPECIALIST (Emotional validation)
-    empathy_result = empathy_agent.validate(message)
-    
-    # 5. SESSION MANAGER (Context and flow)
-    session_result = session_agent.coordinate(message)
-    
-    # 6. RECOMMENDATION ENGINE (Coping strategies)
-    recommendations = recommendation_agent.suggest(message)
-    
-    # COMBINE ALL INSIGHTS INTO ONE RESPONSE
-    return create_unified_response(all_results)
+User Speech → OpenAI Whisper → Multi-Agent AI → ElevenLabs TTS → User Audio
+     ↓              ↓               ↓              ↓           ↓
+  Recording    Transcription   Analysis &    Synthesis   Playback
+               (Real-time)     Therapy      (Natural     (Auto or
+                              (36 sec)      Voice)       Manual)
 ```
 
----
+### Technology Stack
+- **Backend:** Node.js + Express
+- **Frontend:** Vanilla JavaScript with modern UI
+- **Speech-to-Text:** OpenAI Whisper API
+- **Text-to-Speech:** ElevenLabs API (with Web Speech API fallback)
+- **AI Processing:** Custom multi-agent crisis support system
+- **Audio Handling:** MediaRecorder API with format optimization
 
-## 🎯 **3. REAL CONVERSATION EXAMPLES**
+## Multi-Agent System
 
-### **Example A: Multiple Problems = Multiple Agent Responses**
+MindBridge employs 6 specialized AI agents that process user input sequentially with shared session memory:
 
+### Agent Processing Flow
+| Agent | Processing Time | Function | Memory Integration |
+|-------|----------------|----------|-------------------|
+| **Crisis Detection** | 5.0s | Immediate safety assessment, risk level evaluation (1-5 scale) | Session risk history |
+| **Mood Analysis** | 3.3s | Emotional state tracking, pattern recognition, intensity mapping | Emotional progression tracking |
+| **Empathy Specialist** | 6.0s | Therapeutic relationship building, validation, connection | Relationship continuity |
+| **Primary Therapist** | 7.0s | Professional treatment guidance, intervention strategies | Treatment plan evolution |
+| **Recommendation Engine** | 4.5s | Personalized therapeutic interventions and resources | Progress-based suggestions |
+| **Session Manager** | 10.0s | Conversation continuity, progress tracking, coordination | Complete session history |
+
+**Total Processing Time:** 36.1 seconds + synthesis time
+
+### Agent Coordination
+- **Shared Session Memory** - All agents access previous conversation context
+- **Risk Level Progression** - Crisis detection builds on previous assessments  
+- **Emotional State Tracking** - Mood patterns analyzed across sessions
+- **Therapeutic Continuity** - Treatment recommendations evolve with user progress
+
+## Installation
+
+### Prerequisites
+- Node.js 16.x or higher
+- npm 8.x or higher  
+- Modern web browser with MediaRecorder API support
+- Microphone access for voice input
+
+### Quick Setup
+
+1. **Clone Repository**
+   ```bash
+   git clone <repository-url>
+   cd mindbridge
+   ```
+
+2. **Install Dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Environment Configuration**
+   Create `.env` file in project root:
+   ```env
+   # Required: OpenAI API Key for Speech-to-Text
+   OPENAI_API_KEY=your_openai_api_key_here
+   
+   # Optional: ElevenLabs API Key for Text-to-Speech
+   ELEVENLABS_API_KEY=your_elevenlabs_api_key_here
+   
+   # Agent Configuration
+   AGENT_ENDPOINT=http://localhost:8001/chat
+   PORT=3000
+   ```
+
+4. **Directory Structure**
+   ```
+   mindbridge/
+   ├── server.js              # Backend voice processing server
+   ├── package.json           # Dependencies and scripts
+   ├── public/
+   │   └── index.html         # Frontend voice interface
+   ├── uploads/               # Temporary audio files (auto-created)
+   ├── .env                   # Environment variables
+   └── README.md              # This file
+   ```
+
+## Configuration
+
+### API Keys Setup
+
+#### OpenAI (Required for Speech-to-Text)
+1. Sign up at https://platform.openai.com/
+2. Create API key in dashboard
+3. Free tier includes $5 credit for new users
+4. Cost: ~$0.006 per minute of audio
+
+#### ElevenLabs (Optional for Text-to-Speech)
+1. Sign up at https://elevenlabs.io/
+2. Free tier: 10,000 characters/month
+3. Get API key from profile settings
+4. Fallback: Web Speech API (completely free)
+
+### Multi-Agent System Integration
+The voice interface connects to your crisis support agent running on port 8001. Ensure your agent is running before starting the voice interface:
+
+```bash
+# Your crisis agent should respond to:
+curl -X POST http://localhost:8001/chat \
+  -H "Content-Type: application/json" \
+  -d '{"message": "test message"}'
 ```
-USER: "I'm depressed about my divorce and started drinking too much. 
-       Sometimes I think about hurting myself."
 
-ALL AGENTS ACTIVATE:
-├── 🚨 CRISIS AGENT: "HIGH RISK - Self-harm ideation detected"
-├── 😢 MOOD AGENT: "Severe depression, grief, substance abuse"  
-├── 👨‍⚕️ THERAPIST: "Trauma-informed approach for divorce grief"
-├── ❤️ EMPATHY: "Validates overwhelming pain"
-├── 📋 SESSION: "Multiple urgent issues need addressing"
-└── 💡 RECOMMENDATIONS: "Crisis resources + substance abuse help"
+## Usage
 
-UNIFIED RESPONSE:
-"I'm very concerned about your safety right now. Divorce and grief can 
-be overwhelming, and I understand you're in tremendous pain. Let's start 
-by ensuring you're safe - are you having thoughts of hurting yourself 
-right now? I also want to address the drinking as a way you're coping..."
+### Starting the System
+
+1. **Start Crisis Agent** (if separate service)
+   ```bash
+   # Start your multi-agent crisis support system on port 8001
+   go run main.go  # or your specific command
+   ```
+
+2. **Start Voice Interface**
+   ```bash
+   npm start
+   ```
+
+3. **Access Interface**
+   Open http://localhost:3000 in your browser
+
+### User Interaction Flow
+
+1. **Click Record** - Microphone activates with visual feedback
+2. **Speak Naturally** - Share mental health concerns or thoughts
+3. **Processing Phase** - Watch calming quotes during 36-second AI analysis
+4. **Receive Response** - Listen to personalized therapeutic guidance
+5. **Continue Conversation** - Build ongoing therapeutic relationship
+
+### Crisis Detection
+
+When users express concerning thoughts:
+- **Immediate Detection** - Crisis agent activates within 5 seconds
+- **Visual Alerts** - Red crisis banner appears
+- **Emergency Resources** - 988 hotline and crisis numbers highlighted
+- **Continued Support** - Therapeutic conversation continues with safety focus
+
+## API Documentation
+
+### Core Endpoints
+
+#### POST /process-voice
+Complete voice-to-voice processing pipeline.
+
+**Request:**
+- Content-Type: multipart/form-data
+- Body: audio file (WebM, MP4, WAV, or OGG)
+
+**Response:**
+- Success: Audio file (audio/mpeg) or JSON with text fallback
+- Error: JSON with error message
+
+**Example:**
+```javascript
+const formData = new FormData();
+formData.append('audio', audioBlob, 'recording.mp4');
+
+fetch('/process-voice', {
+  method: 'POST',
+  body: formData
+})
 ```
 
-### **Example B: Simple Stress = Focused Response**
+#### POST /test-agent
+Test agent connectivity without voice processing.
 
-```
-USER: "I had a stressful day at work"
-
-ALL AGENTS ACTIVATE:
-├── 🚨 CRISIS AGENT: "Low risk - normal stress"
-├── 😊 MOOD AGENT: "Mild stress, manageable level"
-├── 👨‍⚕️ THERAPIST: "Supportive listening approach"
-├── ❤️ EMPATHY: "Validates work stress"
-├── 📋 SESSION: "Building rapport, exploring stress"
-└── 💡 RECOMMENDATIONS: "Basic stress management"
-
-UNIFIED RESPONSE:
-"I'm sorry to hear you had a stressful day. Work stress can really 
-weigh on us. What happened today that made it particularly stressful?"
-```
-
----
-
-## ⚡ **4. REAL-TIME CONVERSATION FLOW**
-
-### **Typical 10-Minute Conversation:**
-
-```
-[10:00] USER: "I need help with anxiety"
-[10:00] AI: "I'm here to help with your anxiety. Can you tell me when you notice it most?"
-
-[10:01] USER: "Mostly at work during meetings"  
-[10:01] AI: "Meetings can trigger anxiety for many people. What specifically about meetings feels anxiety-provoking?"
-
-[10:02] USER: "Everyone staring at me when I speak"
-[10:02] AI: "That feeling of being watched and judged can be really uncomfortable. Have you noticed physical symptoms during these moments?"
-
-[10:03] USER: "My heart races and I can't breathe"
-[10:03] AI: "Those are classic anxiety symptoms. Let's try a breathing technique right now. Can you breathe in slowly for 4 counts with me?"
-
-[10:04] USER: "Okay, that helped a little"
-[10:04] AI: "I'm glad it helped! This is called box breathing. Would you like me to teach you a few more techniques you can use before meetings?"
-
-[10:05] USER: "Yes please"
-[10:05] AI: "Great! Here are three techniques you can use..."
-```
-
----
-
-## 🎭 **5. AGENT COORDINATION EXAMPLES**
-
-### **When User Has Multiple Issues:**
-
-```python
-# User message: "I'm anxious about work, my relationship is failing, 
-#                and I've been having suicidal thoughts"
-
-AGENT COORDINATION:
+**Request:**
+```json
 {
-    "primary_concern": "CRISIS - suicidal thoughts",
-    "secondary_concerns": ["anxiety", "relationship_issues"],
-    "response_priority": "crisis_intervention_first",
-    "agent_lead": "crisis_detector",
-    "supporting_agents": ["therapist", "empathy_specialist"],
-    
-    "response_strategy": {
-        "immediate": "Address safety and suicidal thoughts",
-        "follow_up": "Create safety plan", 
-        "next_session": "Address anxiety and relationship when safe"
-    }
+  "text": "Hello, this is a test message"
+}
+```
+
+**Response:**
+```json
+{
+  "response": "Agent response text",
+  "processingTime": 36.1,
+  "agentType": "crisis_support"
+}
+```
+
+#### GET /health
+System health check.
+
+**Response:**
+```json
+{
+  "status": "Server is running",
+  "timestamp": "2025-08-31T16:45:37.405Z",
+  "uptime": 3600
+}
+```
+
+## Development
+
+### Project Structure
+
+```
+mindbridge/
+├── server.js                 # Main backend server
+│   ├── Speech-to-text processing (OpenAI Whisper)
+│   ├── Multi-agent integration
+│   ├── Text-to-speech conversion (ElevenLabs)
+│   └── Request deduplication
+├── public/
+│   └── index.html            # Frontend application
+│       ├── Voice recording interface
+│       ├── Real-time status updates
+│       ├── Crisis alert system
+│       └── Conversation history
+├── package.json              # Dependencies and scripts
+└── uploads/                  # Temporary audio storage
+```
+
+### Key Dependencies
+
+```json
+{
+  "dependencies": {
+    "express": "^4.18.2",
+    "multer": "^1.4.5-lts.1", 
+    "cors": "^2.8.5",
+    "axios": "^1.6.0",
+    "form-data": "^4.0.0",
+    "dotenv": "^16.3.1"
+  }
+}
+```
+
+### Development Commands
+
+```bash
+# Install dependencies
+npm install
+
+# Start in development mode
+npm run dev
+
+# Start in production mode
+npm start
+
+# Test agent connectivity
+curl -X POST http://localhost:3000/test-agent \
+  -H "Content-Type: application/json" \
+  -d '{"text": "test"}'
+```
+
+## Troubleshooting
+
+### Common Issues
+
+#### Audio Recording Problems
+```
+Problem: Microphone not working
+Solution: Check browser permissions, ensure HTTPS in production
+```
+
+#### API Errors
+```
+Problem: 401 Unauthorized (OpenAI)
+Solution: Verify OPENAI_API_KEY in .env file
+
+Problem: 400 Bad Request (Audio format)
+Solution: System auto-detects best format, ensure recording length >2 seconds
+```
+
+#### Agent Connectivity
+```
+Problem: Agent timeout errors
+Solution: Ensure crisis agent running on port 8001, check network connectivity
+
+Problem: Multi-agent processing takes too long
+Solution: Normal behavior, processing time is 36+ seconds for comprehensive analysis
+```
+
+#### Frontend Issues
+```
+Problem: Interface not loading
+Solution: Ensure server running on port 3000, check browser console for errors
+
+Problem: No voice playback
+Solution: Check browser audio permissions, verify speakers/headphones
+```
+
+### Performance Optimization
+
+- **Audio Quality:** Use good microphone for better transcription accuracy
+- **Processing Time:** 36-second agent processing is normal for comprehensive analysis
+- **Memory Usage:** Temporary audio files are automatically cleaned up
+- **Error Handling:** All endpoints include graceful error handling and fallbacks
+
+## Configuration Options
+
+### Audio Settings
+- **Supported Formats:** WAV, MP4, WebM, OGG
+- **Quality:** 128kbps bitrate, 44.1kHz sample rate
+- **Duration:** Minimum 2 seconds, maximum 5 minutes
+- **File Size:** Maximum 25MB per recording
+
+### Agent Timeout Settings
+```javascript
+// In server.js - adjust based on your agent performance
+timeout: 120000  // 2 minutes for complex multi-agent processing
+```
+
+### Text-to-Speech Configuration
+```javascript
+// ElevenLabs voice settings
+voice_settings: {
+  stability: 0.5,
+  similarity_boost: 0.5
 }
 
-AI RESPONSE:
-"I'm very concerned about the thoughts of suicide you mentioned. 
-Your safety is my top priority right now. Can you tell me more 
-about these thoughts? Are you in a safe place currently?"
-
-# Work anxiety and relationship issues will be addressed in follow-up
-# after safety is established
+// Web Speech API fallback settings  
+utterance.rate = 0.85;
+utterance.pitch = 1.1;
 ```
 
----
+## Security Considerations
 
-## 🔄 **6. SESSION MEMORY & CONTEXT**
+- **API Key Protection** - Store in environment variables, never commit to version control
+- **Audio Privacy** - Temporary files automatically deleted after processing
+- **Crisis Data** - Sensitive mental health data handled with appropriate care
+- **Session Management** - No persistent storage of audio data locally
 
-### **How Context Builds:**
+## Cost Estimates
 
-```javascript
-// Session Memory Example
-sessionHistory = [
-    {
-        turn: 1,
-        user: "I'm feeling depressed",
-        ai: "I'm sorry you're feeling this way. Can you tell me more?",
-        mood: "sad",
-        themes: ["depression"]
-    },
-    {
-        turn: 2, 
-        user: "It started after my dad died",
-        ai: "I'm so sorry for your loss. Grief can be overwhelming...",
-        mood: "grieving", 
-        themes: ["depression", "grief", "loss"]
-    },
-    {
-        turn: 3,
-        user: "I can't sleep and I'm not eating",
-        ai: "Grief affects us physically too. These changes in sleep and appetite...",
-        mood: "depressed",
-        themes: ["depression", "grief", "physical_symptoms"]
-    }
-]
+### Free Tier Usage
+- **OpenAI Whisper:** $5 free credit (new accounts) = ~830 minutes of audio
+- **ElevenLabs:** 10,000 characters/month free = ~200 responses
+- **Web Speech API:** Completely free (browser-based fallback)
 
-// Each new message uses ALL previous context
-```
+### Production Costs
+- **OpenAI:** ~$0.006 per minute of audio
+- **ElevenLabs:** ~$0.18 per 1000 characters
+- **Alternative:** Use Web Speech API fallback for zero TTS costs
 
----
+## Contributing
 
-## 🎯 **7. VOICE CONVERSATION FLOW**
+### Development Guidelines
+1. Follow existing code style and structure
+2. Test thoroughly with various audio formats
+3. Ensure crisis detection scenarios work properly
+4. Maintain backwards compatibility with multi-agent system
+5. Add comprehensive error handling for new features
 
-### **Voice Chat Example:**
+### Testing Checklist
+- [ ] Voice recording works in multiple browsers
+- [ ] Crisis detection activates properly
+- [ ] Agent integration responds correctly
+- [ ] Audio playback functions across devices
+- [ ] Error states display helpful messages
+- [ ] Mobile responsive design works
 
-```
-🎤 USER SPEAKS: "I'm having a panic attack right now"
-    ↓ (Speech-to-Text in 1-2 seconds)
-📝 TEXT: "I'm having a panic attack right now"
-    ↓ (All agents process immediately)
-🤖 AI GENERATES: "I'm here with you. Let's work through this together. First, let's focus on your breathing..."
-    ↓ (Text-to-Speech in 2-3 seconds)  
-🔊 AI SPEAKS: User hears calming voice response
-    ↓
-🎤 USER RESPONDS: "Okay, I'm trying to breathe"
-    ↓ (Continuous conversation)
-🔊 AI: "Good, you're doing great. Now breathe out slowly..."
-```
+## License
 
----
+MIT License - see LICENSE file for details.
 
-## 🚀 **8. KEY FEATURES**
+## Support
 
-### **✅ What the System DOES:**
-- **Instant responses** to each message (2-3 seconds)
-- **All agents analyze every message** simultaneously
-- **Prioritizes safety** - crisis always addressed first
-- **Builds context** throughout conversation
-- **Remembers everything** in the session
-- **Voice and text** work seamlessly together
-- **Multiple problems handled** in order of urgency
+For technical issues or questions:
+- Check troubleshooting section above
+- Review browser console for error details
+- Ensure all environment variables are properly set
+- Verify multi-agent crisis system is running on port 8001
 
-### **✅ Real-Time Capabilities:**
-- **Typing indicators** when AI is thinking
-- **Voice interruption** - user can interrupt AI speech
-- **Context switching** - user can change topics anytime
-- **Crisis intervention** - immediate safety resources
-- **Progress tracking** - mood changes throughout conversation
+## Acknowledgments
 
-### **📱 User Experience:**
-```
-It feels like texting with a professional therapist who:
-- Responds immediately to every message
-- Remembers everything you've said
-- Can speak out loud if you prefer
-- Has multiple specialists consulting on your case
-- Prioritizes your safety above all else
-- Never judges and always validates your feelings
-```
-
-## 🎯 **Summary**
-
-**It's NOT** a single story → single response system.
-
-**It IS** a real-time chat where:
-1. ✅ User can send multiple messages back-and-forth
-2. ✅ AI responds to each message individually  
-3. ✅ ALL 6 agents analyze EVERY message
-4. ✅ Multiple problems trigger appropriate agent responses
-5. ✅ Crisis issues get immediate priority
-6. ✅ Context builds throughout the conversation
-7. ✅ Voice and text work together seamlessly
-
-Think of it as having **6 mental health specialists** all listening to your conversation and working together to give you the best possible response to each thing you say! 🧠💬✨
+- OpenAI Whisper for accurate speech transcription
+- ElevenLabs for natural voice synthesis
+- Multi-agent crisis support system for comprehensive mental health analysis
+- Web Speech API for fallback text-to-speech capabilities
